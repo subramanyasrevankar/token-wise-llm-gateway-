@@ -1,0 +1,56 @@
+{
+  "title": "AI FinOps & LLM Gateway",
+  "uid": "ai-finops-gateway",
+  "schemaVersion": 39,
+  "version": 1,
+  "panels": [
+    {
+      "id": 1,
+      "title": "Requests by Provider & Status",
+      "type": "timeseries",
+      "targets": [
+        {
+          "expr": "sum by (provider, status) (rate(gateway_requests_total[5m]))",
+          "legendFormat": "{{provider}} - {{status}}"
+        }
+      ]
+    },
+    {
+      "id": 2,
+      "title": "Estimated Spend (USD)",
+      "type": "stat",
+      "targets": [
+        {
+          "expr": "sum(gateway_cost_usd_total)",
+          "legendFormat": "Total USD"
+        }
+      ]
+    },
+    {
+      "id": 3,
+      "title": "P95 Gateway Latency (ms)",
+      "type": "timeseries",
+      "targets": [
+        {
+          "expr": "histogram_quantile(0.95, sum(rate(gateway_request_latency_ms_bucket[5m])) by (le))",
+          "legendFormat": "P95 Latency"
+        }
+      ]
+    },
+    {
+      "id": 4,
+      "title": "Cache Hits vs Misses",
+      "type": "timeseries",
+      "targets": [
+        {
+          "expr": "sum(rate(gateway_cache_hits_total[5m]))",
+          "legendFormat": "Cache Hits"
+        },
+        {
+          "expr": "sum(rate(gateway_cache_misses_total[5m]))",
+          "legendFormat": "Cache Misses"
+        }
+      ]
+    }
+  ]
+}
